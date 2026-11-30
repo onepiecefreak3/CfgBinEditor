@@ -34,10 +34,8 @@ internal class ValueSettingsWriter : IValueSettingsWriter
         string baseDir = Path.GetDirectoryName(Environment.ProcessPath)!;
         string settingsPath = Path.Combine(baseDir, _config.ValueSettingsPath);
 
-        string tempSettingsPath = Path.GetTempFileName();
-
-        File.WriteAllText(tempSettingsPath, configText);
-        File.Replace(tempSettingsPath, settingsPath, settingsPath + ".bak");
+        File.WriteAllBytes(settingsPath + ".bak", File.ReadAllBytes(settingsPath));
+        File.WriteAllText(settingsPath, configText);
     }
 
     private ConfigUnitSyntax CreateConfigUnit(IDictionary<string, IDictionary<string, IList<ValueSettingEntry>>> settings)
